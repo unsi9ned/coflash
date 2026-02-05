@@ -1,0 +1,114 @@
+<?xml version="1.0" ?>
+<!--
+    Copyright 2015 coocox.org
+	
+    This file is part of CooCox Softwares.
+-->
+<Debugger>
+	<Debug>
+		<Arch>Cortex-M4 FPU</Arch>
+		
+		<SWD support="true">
+			<ExpectedID>0x2BA01477</ExpectedID>
+		</SWD>
+		
+		<JTAG support="true">
+			<TAP name="ARM CoreSight JTAG-DP"    irLen="4" ircapture="0x1" irmask="0xF" irIDCode="0xE" select="true">
+				<ExpectedID>0x4BA00477</ExpectedID>
+			</TAP>
+			
+			<TAP name="ST Boundary scan JTAG-DP" irLen="5" ircapture="0x1" irmask="0x1" irIDCode="0x1E">
+				<ExpectedID>0x06413041</ExpectedID>
+			</TAP>
+			
+		</JTAG>
+		
+		<Reset>
+			<HwReset       support="true" />
+			<SoftSysReset  support="true" select="true" />
+			<SoftVectReset support="true" />
+		</Reset>
+		
+		<SystemResetClkFreq>16000000</SystemResetClkFreq> <!-- OSC22M 16MHZ -->
+	</Debug>
+	<MemMap>
+		<!-- Private peripheral bus - External -->
+		<Block addr="0xE0000000" size="0x1000 0000" read="true" write="true" execute="false" name="FPU"/>
+		<!-- Private peripheral bus - Internal -->
+		<Block addr="0xA0001400" size="0x400" read="true" write="true" execute="false" name="QUADSPI"/>
+		<Block addr="0xA0000000" size="0x1000" read="true" write="true" execute="false" name="FMC"/>
+		<Block addr="0x90000000" size="0x10000000" read="true" write="true" execute="false" name="QUADSPI Flash bank"/>
+		<Block addr="0x60000000" size="0x30000000" read="true" write="true" execute="false" name="FMC bank"/>
+		<!-- AHB1 -->
+		<Block addr="0x40024000" size="0x400" read="true" write="true" execute="false" name="TSC"/>
+		<Block addr="0x40023000" size="0x400" read="true" write="true" execute="false" name="CRC"/>
+		<Block addr="0x40022000" size="0x400" read="true" write="true" execute="false" name="FLASH registers"/>
+		<Block addr="0x40021000" size="0x400" read="true" write="true" execute="false" name="RCC"/>
+		<Block addr="0x40020400" size="0x400" read="true" write="true" execute="false" name="DMA2"/>
+		<Block addr="0x40020000" size="0x400" read="true" write="true" execute="false" name="DMA1"/>
+		<!-- AHB2 -->
+		<Block addr="0x50060800" size="0x400" read="true" write="true" execute="false" name="RNG"/>
+		<Block addr="0x50040000" size="0x400" read="true" write="true" execute="false" name="ADC"/>
+		<Block addr="0x48001C00" size="0x400" read="true" write="true" execute="false" name="GPIOH"/>
+		<Block addr="0x48001800" size="0x400" read="true" write="true" execute="false" name="GPIOG"/>
+		<Block addr="0x48001400" size="0x400" read="true" write="true" execute="false" name="GPIOF"/>
+		<Block addr="0x48001000" size="0x400" read="true" write="true" execute="false" name="GPIOE"/>
+		<Block addr="0x48000C00" size="0x400" read="true" write="true" execute="false" name="GPIOD"/>
+		<Block addr="0x48000800" size="0x400" read="true" write="true" execute="false" name="GPIOC"/>
+		<Block addr="0x48000400" size="0x400" read="true" write="true" execute="false" name="GPIOB"/>
+		<Block addr="0x48000000" size="0x400" read="true" write="true" execute="false" name="GPIOA"/>
+		<!-- APB2 -->
+		<Block addr="0x40016000" size="0x400" read="true" write="true" execute="false" name="DFSDM"/>
+		<Block addr="0x40015800" size="0x400" read="true" write="true" execute="false" name="SAI2"/>
+		<Block addr="0x40015400" size="0x400" read="true" write="true" execute="false" name="SAI1"/>
+		<Block addr="0x40014800" size="0x400" read="true" write="true" execute="false" name="TIM17"/>
+		<Block addr="0x40014400" size="0x400" read="true" write="true" execute="false" name="TIM16"/>
+		<Block addr="0x40014000" size="0x400" read="true" write="true" execute="false" name="TIM15"/>
+		<Block addr="0x40013800" size="0x400" read="true" write="true" execute="false" name="USART1"/>
+		<Block addr="0x40013000" size="0x400" read="true" write="true" execute="false" name="SPI1"/>
+		<Block addr="0x40012C00" size="0x400" read="true" write="true" execute="false" name="SDIO"/>
+		<Block addr="0x40012400" size="0x400" read="true" write="true" execute="false" name="ADC"/>
+		<Block addr="0x40011000" size="0x400" read="true" write="true" execute="false" name="TIM11"/>
+		<Block addr="0x40010C00" size="0x400" read="true" write="true" execute="false" name="TIM10"/>
+		<Block addr="0x40010800" size="0x400" read="true" write="true" execute="false" name="TIM9"/>
+		<Block addr="0x40010400" size="0x400" read="true" write="true" execute="false" name="EXTI"/>
+		<Block addr="0x40010000" size="0x400" read="true" write="true" execute="false" name="SYSCFG"/>
+		<!-- APB1 -->
+		<Block addr="0x40009400" size="0x400" read="true" write="true" execute="false" name="LPTIM2"/>
+		<Block addr="0x40008800" size="0x400" read="true" write="true" execute="false" name="SWPMI1"/>
+		<Block addr="0x40008000" size="0x400" read="true" write="true" execute="false" name="LPUART1"/>
+		<Block addr="0x40007C00" size="0x400" read="true" write="true" execute="false" name="LPTIM1"/>
+		<Block addr="0x40007800" size="0x400" read="true" write="true" execute="false" name="OPAMP"/>
+		<Block addr="0x40007400" size="0x400" read="true" write="true" execute="false" name="DAC"/>
+		<Block addr="0x40007000" size="0x400" read="true" write="true" execute="false" name="PWR"/>
+		<Block addr="0x40006400" size="0x400" read="true" write="true" execute="false" name="CAN1"/>
+		<Block addr="0x40005C00" size="0x400" read="true" write="true" execute="false" name="I2C3"/>
+		<Block addr="0x40005800" size="0x400" read="true" write="true" execute="false" name="I2C2"/>
+		<Block addr="0x40005400" size="0x400" read="true" write="true" execute="false" name="I2C1"/>
+		<Block addr="0x40005000" size="0x400" read="true" write="true" execute="false" name="UART5"/>
+		<Block addr="0x40004C00" size="0x400" read="true" write="true" execute="false" name="UART4"/>
+		<Block addr="0x40004800" size="0x400" read="true" write="true" execute="false" name="USART3"/>
+		<Block addr="0x40004400" size="0x400" read="true" write="true" execute="false" name="USART2"/>
+		<Block addr="0x40003C00" size="0x400" read="true" write="true" execute="false" name="SPI3"/>
+		<Block addr="0x40003800" size="0x400" read="true" write="true" execute="false" name="SPI2"/>
+		<Block addr="0x40003000" size="0x400" read="true" write="true" execute="false" name="IWDG"/>
+		<Block addr="0x40002C00" size="0x400" read="true" write="true" execute="false" name="WWDG"/>
+		<Block addr="0x40002800" size="0x400" read="true" write="true" execute="false" name="RTC"/>
+		<Block addr="0x40002400" size="0x400" read="true" write="true" execute="false" name="LCD"/>
+		<Block addr="0x40001400" size="0x400" read="true" write="true" execute="false" name="TIM7"/>
+		<Block addr="0x40001000" size="0x400" read="true" write="true" execute="false" name="TIM6"/>
+		<Block addr="0x40000C00" size="0x400" read="true" write="true" execute="false" name="TIM5"/>
+		<Block addr="0x40000800" size="0x400" read="true" write="true" execute="false" name="TIM4"/>
+		<Block addr="0x40000400" size="0x400" read="true" write="true" execute="false" name="TIM3"/>
+		<Block addr="0x40000000" size="0x400" read="true" write="true" execute="false" name="TIM2"/>
+		
+		<Block addr="0x1FFFF800" size="0x10" read="true" write="false" execute="true" name="Option Bytes"/>
+		<Block addr="0x1FFF8000" size="0x7000" read="true" write="false" execute="true" name="System memory"/>
+		<Block addr="0x1FFF7800" size="0x10" read="true" write="false" execute="true" name="Option Bytes"/>
+		<Block addr="0x1FFF7000" size="0x400" read="true" write="false" execute="true" name="OTP area"/>
+		<Block addr="0x1FFF0000" size="0x7000" read="true" write="false" execute="true" name="System memory"/>
+		<Block addr="0x10000000" size="0x8000" read="true" write="false" execute="true" name="SRAM2"/>
+		<Block addr="0x08000000" size="0x100000" read="true" write="false" execute="true" name="Flash memory"/>
+		<Block addr="0x00000000" size="0x8000000" read="true" write="false" execute="true" name="BOOT memory remap"/>
+	</MemMap>
+</Debugger>

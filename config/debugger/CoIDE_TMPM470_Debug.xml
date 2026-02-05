@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<!--
+    Copyright 2010 coocox.org
+	
+    This file is part of CooCox Softwares.
+-->
+<Debugger>
+    <Debug>
+        <Arch>Cortex-M4</Arch>
+        <SWD support="true">
+            <ExpectedID>0x1BA01477</ExpectedID>
+            <ExpectedID>0x2BA01477</ExpectedID>
+        </SWD>
+        <JTAG support="true">
+            <TAP name="ARM CoreSight JTAG-DP" irLen="4" ircapture="0x1" irmask="0xF" irIDCode="0xE" select="true">
+                <ExpectedID>0x3BA00477</ExpectedID>
+                <ExpectedID>0x4BA00477</ExpectedID>
+            </TAP>
+        </JTAG>
+        <Reset>
+            <HwReset support="true" />
+            <SoftSysReset support="true" select="true" />
+            <SoftVectReset support="true" />
+        </Reset>
+        <SystemResetClkFreq>10000000</SystemResetClkFreq>
+        <!-- HSI 8MHZ -->
+    </Debug>
+    <!-- 
+		Memory Blocks that can be read/written/executed
+		exclude ram,rom blocks
+		read(true,false)
+		write(true,false)
+		execute(true,false)	
+	 -->
+    <MemMap>
+        <Block addr="0xE00FF000" size="0x1000" read="true" write="true" execute="false" name="ROM Table" />
+        <Block addr="0xE0042000" size="0xD000" read="true" write="true" execute="false" name="External PPB" />
+        <Block addr="0xE0041000" size="0x1000" read="true" write="true" execute="false" name="ETM" />
+        <Block addr="0xE0040000" size="0x1000" read="true" write="true" execute="false" name="TPIU" />
+        <!--  Private peripheral bus - Internal -->
+        <Block addr="0xE000E000" size="0x1000" read="true" write="true" execute="false" name="System Control Space" />
+        <Block addr="0xE0002000" size="0x1000" read="true" write="true" execute="false" name="FPB" />
+        <Block addr="0xE0001000" size="0x1000" read="true" write="true" execute="false" name="DWT" />
+        <Block addr="0xE0000000" size="0x1000" read="true" write="true" execute="false" name="ITM" />
+        <!--  FiRM Peripherals -->
+        <Block addr="0x4004C000" size="0x13000" read="true" write="true" execute="false" name="μDMAC unitA" />
+		<Block addr="0x4005F000" size="0x61000" read="true" write="true" execute="false" name="DMAIF" />
+		<Block addr="0x400C0000" size="0x4000" read="true" write="true" execute="false" name="PORT" />
+		<Block addr="0x400C4000" size="0x1C000" read="true" write="true" execute="false" name="TMRB" />
+		<Block addr="0x400E0000" size="0x1000" read="true" write="true" execute="false" name="I2C" />
+		<Block addr="0x400E1000" size="0x10000" read="true" write="true" execute="false" name="SIO/UART" />
+		<Block addr="0x400F1000" size="0x1000" read="true" write="true" execute="false" name="OFD" />
+		<Block addr="0x400F2000" size="0x1000" read="true" write="true" execute="false" name="WDT" />
+		<Block addr="0x400F3000" size="0x200" read="true" write="true" execute="false" name="CG" />
+		<Block addr="0x400F3200" size="0x200" read="true" write="true" execute="false" name="TRMOSC" />
+		<Block addr="0x400F3400" size="0xB00" read="true" write="true" execute="false" name="DNF" />
+		<Block addr="0x400F4000" size="0x2000" read="true" write="true" execute="false" name="LVD" />
+		<Block addr="0x400F6000" size="0x1000" read="true" write="true" execute="false" name="PMD" />
+        <Block addr="0x400F7000" size="0x1000" read="true" write="true" execute="false" name="A-ENC" />
+        <Block addr="0x400F8000" size="0x5000" read="true" write="true" execute="false" name="A-VE" />
+        <Block addr="0x400FD000" size="0x3000" read="true" write="true" execute="false" name="ADC" />
+        <Block addr="0x42000000" size="0x2000000" read="true" write="true" execute="false" name="Bit band alias" />
+        <Block addr="0x5DFF0000" size="0x10000" read="true" write="true" execute="false" name="Flash (SFR)" />
+        <Block addr="0x5E000000" size="0x80000" read="true" write="true" execute="false" name="Flash (Mirror)" />
+    </MemMap>
+</Debugger>

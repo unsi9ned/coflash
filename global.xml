@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<!--
+    Copyright 2010 coocox.org
+	
+    This file is part of CooCox Softwares.
+-->
+<GlobalConfig>
+    <TOOLKIT_DIR>C:\CooCox\CoFlash\config</TOOLKIT_DIR>
+    <TOOLKIT_CONFIG_DIR>C:\CooCox\CoFlash\config</TOOLKIT_CONFIG_DIR>
+    <TOOLKIT_FLASH_DIR>C:\CooCox\CoFlash\flash</TOOLKIT_FLASH_DIR>
+</GlobalConfig>

@@ -1,0 +1,493 @@
+
+bin/STM32F4xx_2048.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000000 <BreakHere>:
+ */
+#if (defined (__GNUC__)) /*------------------ GNU Compiler ---------------------*/
+void BreakHere(int status) __attribute__( ( naked ) );
+void BreakHere(int status)
+{
+  __asm volatile ("BKPT #0 \n\t"  );
+   0:	be00      	bkpt	0x0000
+   2:	bf00      	nop
+
+00000004 <ExecFunction>:
+ */
+int ExecFunction (FlashAlgoFnc algoFnc,
+				  unsigned long parameter0,
+				  unsigned long parameter1,
+				  unsigned long parameter2)
+{
+   4:	b580      	push	{r7, lr}
+   6:	b086      	sub	sp, #24
+   8:	af00      	add	r7, sp, #0
+   a:	60f8      	str	r0, [r7, #12]
+   c:	60b9      	str	r1, [r7, #8]
+   e:	607a      	str	r2, [r7, #4]
+  10:	603b      	str	r3, [r7, #0]
+	 int retval;
+	 retval = algoFnc(parameter0,parameter1,parameter2);
+  12:	68fb      	ldr	r3, [r7, #12]
+  14:	68b8      	ldr	r0, [r7, #8]
+  16:	6879      	ldr	r1, [r7, #4]
+  18:	683a      	ldr	r2, [r7, #0]
+  1a:	4798      	blx	r3
+  1c:	6178      	str	r0, [r7, #20]
+	 BreakHere(retval);
+  1e:	6978      	ldr	r0, [r7, #20]
+  20:	f7ff ffee 	bl	0 <BreakHere>
+	 
+	 return (retval);
+  24:	697b      	ldr	r3, [r7, #20]
+}
+  26:	4618      	mov	r0, r3
+  28:	f107 0718 	add.w	r7, r7, #24
+  2c:	46bd      	mov	sp, r7
+  2e:	bd80      	pop	{r7, pc}
+
+00000030 <GetSecNum>:
+ * @retval     Sector Number		 
+ *
+ *******************************************************************************
+ */
+unsigned long GetSecNum (unsigned long addr) 
+{
+  30:	b480      	push	{r7}
+  32:	b085      	sub	sp, #20
+  34:	af00      	add	r7, sp, #0
+  36:	6078      	str	r0, [r7, #4]
+  unsigned long n;
+
+  n = (addr >> 12) & 0x01FF;                            // only bits 12..19
+  38:	687b      	ldr	r3, [r7, #4]
+  3a:	ea4f 3313 	mov.w	r3, r3, lsr #12
+  3e:	ea4f 53c3 	mov.w	r3, r3, lsl #23
+  42:	ea4f 53d3 	mov.w	r3, r3, lsr #23
+  46:	60fb      	str	r3, [r7, #12]
+  if (addr & 0x00100000)
+  48:	687b      	ldr	r3, [r7, #4]
+  4a:	f403 1380 	and.w	r3, r3, #1048576	; 0x100000
+  4e:	2b00      	cmp	r3, #0
+  50:	d003      	beq.n	5a <GetSecNum+0x2a>
+    n |=0x00000010;
+  52:	68fb      	ldr	r3, [r7, #12]
+  54:	f043 0310 	orr.w	r3, r3, #16
+  58:	60fb      	str	r3, [r7, #12]
+
+  return (n);                                            // Sector Number
+  5a:	68fb      	ldr	r3, [r7, #12]
+}
+  5c:	4618      	mov	r0, r3
+  5e:	f107 0714 	add.w	r7, r7, #20
+  62:	46bd      	mov	sp, r7
+  64:	bc80      	pop	{r7}
+  66:	4770      	bx	lr
+
+00000068 <FlashInit>:
+ * @details    This function is called before flash programming/erase. 
+ * @note 
+ *******************************************************************************
+ */
+int FlashInit (unsigned long baseAddr,unsigned long clk, unsigned long operateFuc)
+{
+  68:	b480      	push	{r7}
+  6a:	b085      	sub	sp, #20
+  6c:	af00      	add	r7, sp, #0
+  6e:	60f8      	str	r0, [r7, #12]
+  70:	60b9      	str	r1, [r7, #8]
+  72:	607a      	str	r2, [r7, #4]
+   if((FLASH->CR & FLASH_LOCK) != 0) 
+  74:	4b17      	ldr	r3, [pc, #92]	; (d4 <FlashInit+0x6c>)
+  76:	695b      	ldr	r3, [r3, #20]
+  78:	2b00      	cmp	r3, #0
+  7a:	da05      	bge.n	88 <FlashInit+0x20>
+  {
+  	FLASH->KEYR = FLASH_KEY1;                           // Unlock Flash
+  7c:	4b15      	ldr	r3, [pc, #84]	; (d4 <FlashInit+0x6c>)
+  7e:	4a16      	ldr	r2, [pc, #88]	; (d8 <FlashInit+0x70>)
+  80:	609a      	str	r2, [r3, #8]
+  	FLASH->KEYR = FLASH_KEY2;
+  82:	4b14      	ldr	r3, [pc, #80]	; (d4 <FlashInit+0x6c>)
+  84:	4a15      	ldr	r2, [pc, #84]	; (dc <FlashInit+0x74>)
+  86:	609a      	str	r2, [r3, #8]
+  }
+  
+  FLASH->ACR  = 0x00000000;                             // Zero Wait State, no Cache, no Prefetch
+  88:	4b12      	ldr	r3, [pc, #72]	; (d4 <FlashInit+0x6c>)
+  8a:	f04f 0200 	mov.w	r2, #0
+  8e:	601a      	str	r2, [r3, #0]
+  FLASH->SR  |= FLASH_PGERR;                            // Reset Error Flags
+  90:	4a10      	ldr	r2, [pc, #64]	; (d4 <FlashInit+0x6c>)
+  92:	4b10      	ldr	r3, [pc, #64]	; (d4 <FlashInit+0x6c>)
+  94:	691b      	ldr	r3, [r3, #16]
+  96:	f443 4343 	orr.w	r3, r3, #49920	; 0xc300
+  9a:	f043 03fa 	orr.w	r3, r3, #250	; 0xfa
+  9e:	6113      	str	r3, [r2, #16]
+//  }
+//  if(FLASH_OPTVERR & ~(FLASH_ECCR_ECCC|FLASH_ECCR_ECCD))
+//  {
+//  	  FLASH->ECCR =FLASH_OPTVERR & ~(FLASH_ECCR_ECCC|FLASH_ECCR_ECCD);
+//  }
+  if ((FLASH->OPTR & 0x00010000) == 0x00)                    // Test if IWDG is running (IWDG in HW mode)
+  a0:	4b0c      	ldr	r3, [pc, #48]	; (d4 <FlashInit+0x6c>)
+  a2:	6a1b      	ldr	r3, [r3, #32]
+  a4:	f403 3380 	and.w	r3, r3, #65536	; 0x10000
+  a8:	2b00      	cmp	r3, #0
+  aa:	d10b      	bne.n	c4 <FlashInit+0x5c>
+  {
+    // Set IWDG time out to ~32.768 second
+    IWDG->KR  = 0x5555;                                 // Enable write access to IWDG_PR and IWDG_RLR
+  ac:	4b0c      	ldr	r3, [pc, #48]	; (e0 <FlashInit+0x78>)
+  ae:	f245 5255 	movw	r2, #21845	; 0x5555
+  b2:	601a      	str	r2, [r3, #0]
+    IWDG->PR  = 0x06;                                   // Set prescaler to 256
+  b4:	4b0a      	ldr	r3, [pc, #40]	; (e0 <FlashInit+0x78>)
+  b6:	f04f 0206 	mov.w	r2, #6
+  ba:	605a      	str	r2, [r3, #4]
+    IWDG->RLR = 4095;                                   // Set reload value to 4095
+  bc:	4b08      	ldr	r3, [pc, #32]	; (e0 <FlashInit+0x78>)
+  be:	f640 72ff 	movw	r2, #4095	; 0xfff
+  c2:	609a      	str	r2, [r3, #8]
+  }
+  
+  return (0);
+  c4:	f04f 0300 	mov.w	r3, #0
+}
+  c8:	4618      	mov	r0, r3
+  ca:	f107 0714 	add.w	r7, r7, #20
+  ce:	46bd      	mov	sp, r7
+  d0:	bc80      	pop	{r7}
+  d2:	4770      	bx	lr
+  d4:	40022000 	.word	0x40022000
+  d8:	45670123 	.word	0x45670123
+  dc:	cdef89ab 	.word	0xcdef89ab
+  e0:	40003000 	.word	0x40003000
+
+000000e4 <FlashUnInit>:
+ * @details    This function is called after flash programming/erase. 
+ * @note 
+ *******************************************************************************
+ */
+int FlashUnInit(unsigned long operateFuc)
+{
+  e4:	b480      	push	{r7}
+  e6:	b083      	sub	sp, #12
+  e8:	af00      	add	r7, sp, #0
+  ea:	6078      	str	r0, [r7, #4]
+  FLASH->CR |=  FLASH_LOCK;                             // Lock Flash
+  ec:	4b06      	ldr	r3, [pc, #24]	; (108 <FlashUnInit+0x24>)
+  ee:	4a06      	ldr	r2, [pc, #24]	; (108 <FlashUnInit+0x24>)
+  f0:	6952      	ldr	r2, [r2, #20]
+  f2:	f042 4200 	orr.w	r2, r2, #2147483648	; 0x80000000
+  f6:	615a      	str	r2, [r3, #20]
+  
+  return (0);
+  f8:	f04f 0300 	mov.w	r3, #0
+}
+  fc:	4618      	mov	r0, r3
+  fe:	f107 070c 	add.w	r7, r7, #12
+ 102:	46bd      	mov	sp, r7
+ 104:	bc80      	pop	{r7}
+ 106:	4770      	bx	lr
+ 108:	40022000 	.word	0x40022000
+
+0000010c <FlashEraseChip>:
+ * @details     
+ * @note 
+ *******************************************************************************
+ */
+int FlashEraseChip (void)
+{
+ 10c:	b480      	push	{r7}
+ 10e:	af00      	add	r7, sp, #0
+  FLASH->CR |=  FLASH_MER1; 
+ 110:	4b17      	ldr	r3, [pc, #92]	; (170 <FlashEraseChip+0x64>)
+ 112:	4a17      	ldr	r2, [pc, #92]	; (170 <FlashEraseChip+0x64>)
+ 114:	6952      	ldr	r2, [r2, #20]
+ 116:	f042 0204 	orr.w	r2, r2, #4
+ 11a:	615a      	str	r2, [r3, #20]
+//#ifdef  STM32L4xx_1024
+  FLASH->CR |=  FLASH_MER2;                             // Mass Erase Enabled (sectors 12..23)
+ 11c:	4b14      	ldr	r3, [pc, #80]	; (170 <FlashEraseChip+0x64>)
+ 11e:	4a14      	ldr	r2, [pc, #80]	; (170 <FlashEraseChip+0x64>)
+ 120:	6952      	ldr	r2, [r2, #20]
+ 122:	f442 4200 	orr.w	r2, r2, #32768	; 0x8000
+ 126:	615a      	str	r2, [r3, #20]
+//#endif
+  FLASH->CR |=  FLASH_STRT;                             // Start Erase
+ 128:	4b11      	ldr	r3, [pc, #68]	; (170 <FlashEraseChip+0x64>)
+ 12a:	4a11      	ldr	r2, [pc, #68]	; (170 <FlashEraseChip+0x64>)
+ 12c:	6952      	ldr	r2, [r2, #20]
+ 12e:	f442 3280 	orr.w	r2, r2, #65536	; 0x10000
+ 132:	615a      	str	r2, [r3, #20]
+  
+  while (FLASH->SR & FLASH_BSY) {
+ 134:	e003      	b.n	13e <FlashEraseChip+0x32>
+    IWDG->KR = 0xAAAA;                                // Reload IWDG
+ 136:	4b0f      	ldr	r3, [pc, #60]	; (174 <FlashEraseChip+0x68>)
+ 138:	f64a 22aa 	movw	r2, #43690	; 0xaaaa
+ 13c:	601a      	str	r2, [r3, #0]
+//#ifdef  STM32L4xx_1024
+  FLASH->CR |=  FLASH_MER2;                             // Mass Erase Enabled (sectors 12..23)
+//#endif
+  FLASH->CR |=  FLASH_STRT;                             // Start Erase
+  
+  while (FLASH->SR & FLASH_BSY) {
+ 13e:	4b0c      	ldr	r3, [pc, #48]	; (170 <FlashEraseChip+0x64>)
+ 140:	691b      	ldr	r3, [r3, #16]
+ 142:	f403 3380 	and.w	r3, r3, #65536	; 0x10000
+ 146:	2b00      	cmp	r3, #0
+ 148:	d1f5      	bne.n	136 <FlashEraseChip+0x2a>
+    IWDG->KR = 0xAAAA;                                // Reload IWDG
+  }
+  
+  FLASH->CR &= ~FLASH_MER1;                              // Mass Erase Disabled
+ 14a:	4b09      	ldr	r3, [pc, #36]	; (170 <FlashEraseChip+0x64>)
+ 14c:	4a08      	ldr	r2, [pc, #32]	; (170 <FlashEraseChip+0x64>)
+ 14e:	6952      	ldr	r2, [r2, #20]
+ 150:	f022 0204 	bic.w	r2, r2, #4
+ 154:	615a      	str	r2, [r3, #20]
+//#ifdef STM32L4xx_1024
+  FLASH->CR &= ~FLASH_MER2;                             // Mass Erase Disabled
+ 156:	4b06      	ldr	r3, [pc, #24]	; (170 <FlashEraseChip+0x64>)
+ 158:	4a05      	ldr	r2, [pc, #20]	; (170 <FlashEraseChip+0x64>)
+ 15a:	6952      	ldr	r2, [r2, #20]
+ 15c:	f422 4200 	bic.w	r2, r2, #32768	; 0x8000
+ 160:	615a      	str	r2, [r3, #20]
+//#endif
+  return (0);
+ 162:	f04f 0300 	mov.w	r3, #0
+}
+ 166:	4618      	mov	r0, r3
+ 168:	46bd      	mov	sp, r7
+ 16a:	bc80      	pop	{r7}
+ 16c:	4770      	bx	lr
+ 16e:	bf00      	nop
+ 170:	40022000 	.word	0x40022000
+ 174:	40003000 	.word	0x40003000
+
+00000178 <FlashEraseSector>:
+ * @details     
+ * @note 
+ *******************************************************************************
+ */
+int FlashEraseSector (unsigned long sectorAddr)
+{
+ 178:	b580      	push	{r7, lr}
+ 17a:	b084      	sub	sp, #16
+ 17c:	af00      	add	r7, sp, #0
+ 17e:	6078      	str	r0, [r7, #4]
+  unsigned long n;
+
+  n = GetSecNum(sectorAddr); 
+ 180:	6878      	ldr	r0, [r7, #4]
+ 182:	f7ff ff55 	bl	30 <GetSecNum>
+ 186:	60f8      	str	r0, [r7, #12]
+  FLASH->SR |= FLASH_PGERR;                             // Reset Error Flags
+ 188:	4a22      	ldr	r2, [pc, #136]	; (214 <FlashEraseSector+0x9c>)
+ 18a:	4b22      	ldr	r3, [pc, #136]	; (214 <FlashEraseSector+0x9c>)
+ 18c:	691b      	ldr	r3, [r3, #16]
+ 18e:	f443 4343 	orr.w	r3, r3, #49920	; 0xc300
+ 192:	f043 03fa 	orr.w	r3, r3, #250	; 0xfa
+ 196:	6113      	str	r3, [r2, #16]
+  FLASH->CR  =  FLASH_PER ;                              // Page Erase Enabled 
+ 198:	4b1e      	ldr	r3, [pc, #120]	; (214 <FlashEraseSector+0x9c>)
+ 19a:	f04f 0202 	mov.w	r2, #2
+ 19e:	615a      	str	r2, [r3, #20]
+  FLASH->CR |=  ((n << FLASH_PNB_POS) & FLASH_PNB_MSK); // Sector Number
+ 1a0:	4b1c      	ldr	r3, [pc, #112]	; (214 <FlashEraseSector+0x9c>)
+ 1a2:	4a1c      	ldr	r2, [pc, #112]	; (214 <FlashEraseSector+0x9c>)
+ 1a4:	6951      	ldr	r1, [r2, #20]
+ 1a6:	68fa      	ldr	r2, [r7, #12]
+ 1a8:	ea4f 02c2 	mov.w	r2, r2, lsl #3
+ 1ac:	f402 62ff 	and.w	r2, r2, #2040	; 0x7f8
+ 1b0:	430a      	orrs	r2, r1
+ 1b2:	615a      	str	r2, [r3, #20]
+  FLASH->CR |=  FLASH_STRT;                             // Start Erase
+ 1b4:	4b17      	ldr	r3, [pc, #92]	; (214 <FlashEraseSector+0x9c>)
+ 1b6:	4a17      	ldr	r2, [pc, #92]	; (214 <FlashEraseSector+0x9c>)
+ 1b8:	6952      	ldr	r2, [r2, #20]
+ 1ba:	f442 3280 	orr.w	r2, r2, #65536	; 0x10000
+ 1be:	615a      	str	r2, [r3, #20]
+  
+  while (FLASH->SR & FLASH_BSY) 
+ 1c0:	e003      	b.n	1ca <FlashEraseSector+0x52>
+  {
+    IWDG->KR = 0xAAAA;                                  // Reload IWDG
+ 1c2:	4b15      	ldr	r3, [pc, #84]	; (218 <FlashEraseSector+0xa0>)
+ 1c4:	f64a 22aa 	movw	r2, #43690	; 0xaaaa
+ 1c8:	601a      	str	r2, [r3, #0]
+  FLASH->SR |= FLASH_PGERR;                             // Reset Error Flags
+  FLASH->CR  =  FLASH_PER ;                              // Page Erase Enabled 
+  FLASH->CR |=  ((n << FLASH_PNB_POS) & FLASH_PNB_MSK); // Sector Number
+  FLASH->CR |=  FLASH_STRT;                             // Start Erase
+  
+  while (FLASH->SR & FLASH_BSY) 
+ 1ca:	4b12      	ldr	r3, [pc, #72]	; (214 <FlashEraseSector+0x9c>)
+ 1cc:	691b      	ldr	r3, [r3, #16]
+ 1ce:	f403 3380 	and.w	r3, r3, #65536	; 0x10000
+ 1d2:	2b00      	cmp	r3, #0
+ 1d4:	d1f5      	bne.n	1c2 <FlashEraseSector+0x4a>
+  {
+    IWDG->KR = 0xAAAA;                                  // Reload IWDG
+  }
+
+  FLASH->CR &= ~FLASH_PER;                              // Page Erase Disabled 
+ 1d6:	4b0f      	ldr	r3, [pc, #60]	; (214 <FlashEraseSector+0x9c>)
+ 1d8:	4a0e      	ldr	r2, [pc, #56]	; (214 <FlashEraseSector+0x9c>)
+ 1da:	6952      	ldr	r2, [r2, #20]
+ 1dc:	f022 0202 	bic.w	r2, r2, #2
+ 1e0:	615a      	str	r2, [r3, #20]
+  
+  if (FLASH->SR & FLASH_PGERR)                          // Check for Error
+ 1e2:	4b0c      	ldr	r3, [pc, #48]	; (214 <FlashEraseSector+0x9c>)
+ 1e4:	691a      	ldr	r2, [r3, #16]
+ 1e6:	f24c 33fa 	movw	r3, #50170	; 0xc3fa
+ 1ea:	4013      	ands	r3, r2
+ 1ec:	2b00      	cmp	r3, #0
+ 1ee:	d00a      	beq.n	206 <FlashEraseSector+0x8e>
+  {                        
+    FLASH->SR |= FLASH_PGERR;                           // Reset Error Flags
+ 1f0:	4a08      	ldr	r2, [pc, #32]	; (214 <FlashEraseSector+0x9c>)
+ 1f2:	4b08      	ldr	r3, [pc, #32]	; (214 <FlashEraseSector+0x9c>)
+ 1f4:	691b      	ldr	r3, [r3, #16]
+ 1f6:	f443 4343 	orr.w	r3, r3, #49920	; 0xc300
+ 1fa:	f043 03fa 	orr.w	r3, r3, #250	; 0xfa
+ 1fe:	6113      	str	r3, [r2, #16]
+    return (1);                                         // Failed
+ 200:	f04f 0301 	mov.w	r3, #1
+ 204:	e001      	b.n	20a <FlashEraseSector+0x92>
+  }
+  return (0);                 
+ 206:	f04f 0300 	mov.w	r3, #0
+}
+ 20a:	4618      	mov	r0, r3
+ 20c:	f107 0710 	add.w	r7, r7, #16
+ 210:	46bd      	mov	sp, r7
+ 212:	bd80      	pop	{r7, pc}
+ 214:	40022000 	.word	0x40022000
+ 218:	40003000 	.word	0x40003000
+
+0000021c <FlashProgramPage>:
+ * @details     
+ * @note 
+ *******************************************************************************
+ */ 
+int FlashProgramPage (unsigned long pageAddr, unsigned long size, unsigned char *buf)
+{
+ 21c:	b480      	push	{r7}
+ 21e:	b085      	sub	sp, #20
+ 220:	af00      	add	r7, sp, #0
+ 222:	60f8      	str	r0, [r7, #12]
+ 224:	60b9      	str	r1, [r7, #8]
+ 226:	607a      	str	r2, [r7, #4]
+   size = (size + 3) & ~3;                               // Adjust size for Words
+ 228:	68bb      	ldr	r3, [r7, #8]
+ 22a:	f103 0303 	add.w	r3, r3, #3
+ 22e:	f023 0303 	bic.w	r3, r3, #3
+ 232:	60bb      	str	r3, [r7, #8]
+  
+  FLASH->SR |= FLASH_PGERR;                             // Reset Error Flags
+ 234:	4a27      	ldr	r2, [pc, #156]	; (2d4 <FlashProgramPage+0xb8>)
+ 236:	4b27      	ldr	r3, [pc, #156]	; (2d4 <FlashProgramPage+0xb8>)
+ 238:	691b      	ldr	r3, [r3, #16]
+ 23a:	f443 4343 	orr.w	r3, r3, #49920	; 0xc300
+ 23e:	f043 03fa 	orr.w	r3, r3, #250	; 0xfa
+ 242:	6113      	str	r3, [r2, #16]
+  //FLASH->CR  =  0xC0000000;                                      // reset CR
+
+  while (size) 
+ 244:	e03a      	b.n	2bc <FlashProgramPage+0xa0>
+  {
+    FLASH->CR |= FLASH_PG;                           // Programming Enabled;                    
+ 246:	4b23      	ldr	r3, [pc, #140]	; (2d4 <FlashProgramPage+0xb8>)
+ 248:	4a22      	ldr	r2, [pc, #136]	; (2d4 <FlashProgramPage+0xb8>)
+ 24a:	6952      	ldr	r2, [r2, #20]
+ 24c:	f042 0201 	orr.w	r2, r2, #1
+ 250:	615a      	str	r2, [r3, #20]
+
+    M32(pageAddr) = *((u32 *)buf);                      // Program Double Word
+ 252:	68fb      	ldr	r3, [r7, #12]
+ 254:	687a      	ldr	r2, [r7, #4]
+ 256:	6812      	ldr	r2, [r2, #0]
+ 258:	601a      	str	r2, [r3, #0]
+	M32(pageAddr+4) = *((u32 *)(buf+4)); 
+ 25a:	68fb      	ldr	r3, [r7, #12]
+ 25c:	f103 0304 	add.w	r3, r3, #4
+ 260:	687a      	ldr	r2, [r7, #4]
+ 262:	6852      	ldr	r2, [r2, #4]
+ 264:	601a      	str	r2, [r3, #0]
+    while (!(FLASH->SR & FLASH_BSY));
+ 266:	bf00      	nop
+ 268:	4b1a      	ldr	r3, [pc, #104]	; (2d4 <FlashProgramPage+0xb8>)
+ 26a:	691b      	ldr	r3, [r3, #16]
+ 26c:	f403 3380 	and.w	r3, r3, #65536	; 0x10000
+ 270:	2b00      	cmp	r3, #0
+ 272:	d0f9      	beq.n	268 <FlashProgramPage+0x4c>
+
+    FLASH->CR &= ~FLASH_PG;                             // Programming Disabled
+ 274:	4b17      	ldr	r3, [pc, #92]	; (2d4 <FlashProgramPage+0xb8>)
+ 276:	4a17      	ldr	r2, [pc, #92]	; (2d4 <FlashProgramPage+0xb8>)
+ 278:	6952      	ldr	r2, [r2, #20]
+ 27a:	f022 0201 	bic.w	r2, r2, #1
+ 27e:	615a      	str	r2, [r3, #20]
+
+    if (FLASH->SR & FLASH_PGERR)                        // Check for Error
+ 280:	4b14      	ldr	r3, [pc, #80]	; (2d4 <FlashProgramPage+0xb8>)
+ 282:	691a      	ldr	r2, [r3, #16]
+ 284:	f24c 33fa 	movw	r3, #50170	; 0xc3fa
+ 288:	4013      	ands	r3, r2
+ 28a:	2b00      	cmp	r3, #0
+ 28c:	d00a      	beq.n	2a4 <FlashProgramPage+0x88>
+    {                      
+      FLASH->SR |= FLASH_PGERR;                         // Reset Error Flags
+ 28e:	4a11      	ldr	r2, [pc, #68]	; (2d4 <FlashProgramPage+0xb8>)
+ 290:	4b10      	ldr	r3, [pc, #64]	; (2d4 <FlashProgramPage+0xb8>)
+ 292:	691b      	ldr	r3, [r3, #16]
+ 294:	f443 4343 	orr.w	r3, r3, #49920	; 0xc300
+ 298:	f043 03fa 	orr.w	r3, r3, #250	; 0xfa
+ 29c:	6113      	str	r3, [r2, #16]
+      return (1);                                       // Failed
+ 29e:	f04f 0301 	mov.w	r3, #1
+ 2a2:	e010      	b.n	2c6 <FlashProgramPage+0xaa>
+    }
+
+    pageAddr += 8;                                      // Go to next Double Word
+ 2a4:	68fb      	ldr	r3, [r7, #12]
+ 2a6:	f103 0308 	add.w	r3, r3, #8
+ 2aa:	60fb      	str	r3, [r7, #12]
+    buf      += 8;
+ 2ac:	687b      	ldr	r3, [r7, #4]
+ 2ae:	f103 0308 	add.w	r3, r3, #8
+ 2b2:	607b      	str	r3, [r7, #4]
+    size     -= 8;
+ 2b4:	68bb      	ldr	r3, [r7, #8]
+ 2b6:	f1a3 0308 	sub.w	r3, r3, #8
+ 2ba:	60bb      	str	r3, [r7, #8]
+   size = (size + 3) & ~3;                               // Adjust size for Words
+  
+  FLASH->SR |= FLASH_PGERR;                             // Reset Error Flags
+  //FLASH->CR  =  0xC0000000;                                      // reset CR
+
+  while (size) 
+ 2bc:	68bb      	ldr	r3, [r7, #8]
+ 2be:	2b00      	cmp	r3, #0
+ 2c0:	d1c1      	bne.n	246 <FlashProgramPage+0x2a>
+
+    pageAddr += 8;                                      // Go to next Double Word
+    buf      += 8;
+    size     -= 8;
+  }
+  return (0);
+ 2c2:	f04f 0300 	mov.w	r3, #0
+}
+ 2c6:	4618      	mov	r0, r3
+ 2c8:	f107 0714 	add.w	r7, r7, #20
+ 2cc:	46bd      	mov	sp, r7
+ 2ce:	bc80      	pop	{r7}
+ 2d0:	4770      	bx	lr
+ 2d2:	bf00      	nop
+ 2d4:	40022000 	.word	0x40022000

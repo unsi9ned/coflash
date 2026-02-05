@@ -1,0 +1,9 @@
+Exception: STATUS_ACCESS_VIOLATION at eip=6EAB56E5
+eax=00000000 ebx=6E9FFFB0 ecx=6EB7D290 edx=00002954 esi=032DCCC4 edi=032DCDC4
+ebp=032DCCD4 esp=032DCCA0 program=D:\Program Files (x86)\Git\usr\bin\sh.exe, pid 10580, thread unknown (0xB20)
+cs=0023 ds=002B es=002B fs=0053 gs=002B ss=002B
+Stack trace:
+Frame     Function  Args
+032DCCD4  6EAB56E5 (00002954, 6EA00035, 7408B50D, 032DCDC4)
+032DCD68  6E95BC13 (6EB783A0, 032DCDC4, 6E9FFFB0, 00000000)
+End of stack trace

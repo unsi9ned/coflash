@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><Device><Name>M453VG6AE</Name><Vendor>Nuvoton</Vendor><DebugSetting>$TOOLKIT_CONFIG_DIR$\debugger\M451.xml</DebugSetting><Flash/><Ram/><FlashLoader><loader>$TOOLKIT_FLASH_DIR$\\CooCox-Flash\CoIDE_M451_256K_Flash\M451_256.elf</loader></FlashLoader></Device>

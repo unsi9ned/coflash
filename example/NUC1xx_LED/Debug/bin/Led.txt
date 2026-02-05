@@ -1,0 +1,659 @@
+
+Debug/bin\Led.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000000 <g_pfnVectors>:
+   0:	18 04 00 20 c9 00 00 00 31 01 00 00 31 01 00 00     ... ....1...1...
+  10:	31 01 00 00 31 01 00 00 31 01 00 00 00 00 00 00     1...1...1.......
+	...
+  2c:	31 01 00 00 31 01 00 00 00 00 00 00 31 01 00 00     1...1.......1...
+  3c:	31 01 00 00 81 05 00 00 31 01 00 00 49 02 00 00     1.......1...I...
+  4c:	71 02 00 00 ad 01 00 00 f5 01 00 00 31 01 00 00     q...........1...
+  5c:	31 01 00 00 31 01 00 00 31 01 00 00 31 01 00 00     1...1...1...1...
+  6c:	31 01 00 00 31 01 00 00 31 01 00 00 31 01 00 00     1...1...1...1...
+  7c:	31 01 00 00 31 01 00 00 31 01 00 00 31 01 00 00     1...1...1...1...
+  8c:	31 01 00 00 31 01 00 00 31 01 00 00 31 01 00 00     1...1...1...1...
+  9c:	31 01 00 00 31 01 00 00 31 01 00 00 31 01 00 00     1...1...1...1...
+  ac:	31 01 00 00 a9 05 00 00 31 01 00 00 31 01 00 00     1.......1...1...
+  bc:	31 01 00 00                                         1...
+
+000000c0 <SystemInit>:
+  c0:	b580      	push	{r7, lr}
+  c2:	af00      	add	r7, sp, #0
+  c4:	46bd      	mov	sp, r7
+  c6:	bd80      	pop	{r7, pc}
+
+000000c8 <Default_Reset_Handler>:
+  c8:	b580      	push	{r7, lr}
+  ca:	b082      	sub	sp, #8
+  cc:	af00      	add	r7, sp, #0
+  ce:	4b13      	ldr	r3, [pc, #76]	; (11c <Default_Reset_Handler+0x54>)
+  d0:	603b      	str	r3, [r7, #0]
+  d2:	4b13      	ldr	r3, [pc, #76]	; (120 <Default_Reset_Handler+0x58>)
+  d4:	607b      	str	r3, [r7, #4]
+  d6:	e009      	b.n	ec <Default_Reset_Handler+0x24>
+  d8:	683b      	ldr	r3, [r7, #0]
+  da:	681a      	ldr	r2, [r3, #0]
+  dc:	687b      	ldr	r3, [r7, #4]
+  de:	601a      	str	r2, [r3, #0]
+  e0:	687b      	ldr	r3, [r7, #4]
+  e2:	3304      	adds	r3, #4
+  e4:	607b      	str	r3, [r7, #4]
+  e6:	683b      	ldr	r3, [r7, #0]
+  e8:	3304      	adds	r3, #4
+  ea:	603b      	str	r3, [r7, #0]
+  ec:	687a      	ldr	r2, [r7, #4]
+  ee:	4b0d      	ldr	r3, [pc, #52]	; (124 <Default_Reset_Handler+0x5c>)
+  f0:	429a      	cmp	r2, r3
+  f2:	d3f1      	bcc.n	d8 <Default_Reset_Handler+0x10>
+  f4:	4b0c      	ldr	r3, [pc, #48]	; (128 <Default_Reset_Handler+0x60>)
+  f6:	607b      	str	r3, [r7, #4]
+  f8:	e005      	b.n	106 <Default_Reset_Handler+0x3e>
+  fa:	687b      	ldr	r3, [r7, #4]
+  fc:	2200      	movs	r2, #0
+  fe:	601a      	str	r2, [r3, #0]
+ 100:	687b      	ldr	r3, [r7, #4]
+ 102:	3304      	adds	r3, #4
+ 104:	607b      	str	r3, [r7, #4]
+ 106:	687a      	ldr	r2, [r7, #4]
+ 108:	4b08      	ldr	r3, [pc, #32]	; (12c <Default_Reset_Handler+0x64>)
+ 10a:	429a      	cmp	r2, r3
+ 10c:	d3f5      	bcc.n	fa <Default_Reset_Handler+0x32>
+ 10e:	f7ff ffd7 	bl	c0 <SystemInit>
+ 112:	f000 f811 	bl	138 <main>
+ 116:	46bd      	mov	sp, r7
+ 118:	b002      	add	sp, #8
+ 11a:	bd80      	pop	{r7, pc}
+ 11c:	000005d0 	.word	0x000005d0
+ 120:	20000000 	.word	0x20000000
+ 124:	20000000 	.word	0x20000000
+ 128:	20000000 	.word	0x20000000
+ 12c:	20000018 	.word	0x20000018
+
+00000130 <ACMP_IRQHandler>:
+ 130:	b580      	push	{r7, lr}
+ 132:	af00      	add	r7, sp, #0
+ 134:	e7fe      	b.n	134 <ACMP_IRQHandler+0x4>
+ 136:	46c0      	nop			; (mov r8, r8)
+
+00000138 <main>:
+ 138:	b580      	push	{r7, lr}
+ 13a:	b082      	sub	sp, #8
+ 13c:	af00      	add	r7, sp, #0
+ 13e:	2002      	movs	r0, #2
+ 140:	2103      	movs	r1, #3
+ 142:	2200      	movs	r2, #0
+ 144:	f000 f8a8 	bl	298 <DrvGPIO_Open>
+ 148:	2300      	movs	r3, #0
+ 14a:	603b      	str	r3, [r7, #0]
+ 14c:	e00c      	b.n	168 <main+0x30>
+ 14e:	2300      	movs	r3, #0
+ 150:	607b      	str	r3, [r7, #4]
+ 152:	e002      	b.n	15a <main+0x22>
+ 154:	687b      	ldr	r3, [r7, #4]
+ 156:	3301      	adds	r3, #1
+ 158:	607b      	str	r3, [r7, #4]
+ 15a:	687a      	ldr	r2, [r7, #4]
+ 15c:	4b12      	ldr	r3, [pc, #72]	; (1a8 <main+0x70>)
+ 15e:	429a      	cmp	r2, r3
+ 160:	ddf8      	ble.n	154 <main+0x1c>
+ 162:	683b      	ldr	r3, [r7, #0]
+ 164:	3301      	adds	r3, #1
+ 166:	603b      	str	r3, [r7, #0]
+ 168:	683b      	ldr	r3, [r7, #0]
+ 16a:	2b13      	cmp	r3, #19
+ 16c:	ddef      	ble.n	14e <main+0x16>
+ 16e:	2002      	movs	r0, #2
+ 170:	2103      	movs	r1, #3
+ 172:	f000 f961 	bl	438 <DrvGPIO_SetBit>
+ 176:	2300      	movs	r3, #0
+ 178:	603b      	str	r3, [r7, #0]
+ 17a:	e00c      	b.n	196 <main+0x5e>
+ 17c:	2300      	movs	r3, #0
+ 17e:	607b      	str	r3, [r7, #4]
+ 180:	e002      	b.n	188 <main+0x50>
+ 182:	687b      	ldr	r3, [r7, #4]
+ 184:	3301      	adds	r3, #1
+ 186:	607b      	str	r3, [r7, #4]
+ 188:	687a      	ldr	r2, [r7, #4]
+ 18a:	4b07      	ldr	r3, [pc, #28]	; (1a8 <main+0x70>)
+ 18c:	429a      	cmp	r2, r3
+ 18e:	ddf8      	ble.n	182 <main+0x4a>
+ 190:	683b      	ldr	r3, [r7, #0]
+ 192:	3301      	adds	r3, #1
+ 194:	603b      	str	r3, [r7, #0]
+ 196:	683b      	ldr	r3, [r7, #0]
+ 198:	2b13      	cmp	r3, #19
+ 19a:	ddef      	ble.n	17c <main+0x44>
+ 19c:	2002      	movs	r0, #2
+ 19e:	2103      	movs	r1, #3
+ 1a0:	f000 f9be 	bl	520 <DrvGPIO_ClrBit>
+ 1a4:	e7d0      	b.n	148 <main+0x10>
+ 1a6:	46c0      	nop			; (mov r8, r8)
+ 1a8:	0000270f 	.word	0x0000270f
+
+000001ac <GPAB_IRQHandler>:
+ 1ac:	b580      	push	{r7, lr}
+ 1ae:	b082      	sub	sp, #8
+ 1b0:	af00      	add	r7, sp, #0
+ 1b2:	4b0d      	ldr	r3, [pc, #52]	; (1e8 <GPAB_IRQHandler+0x3c>)
+ 1b4:	6a1b      	ldr	r3, [r3, #32]
+ 1b6:	603b      	str	r3, [r7, #0]
+ 1b8:	4b0c      	ldr	r3, [pc, #48]	; (1ec <GPAB_IRQHandler+0x40>)
+ 1ba:	6a1b      	ldr	r3, [r3, #32]
+ 1bc:	607b      	str	r3, [r7, #4]
+ 1be:	4b0a      	ldr	r3, [pc, #40]	; (1e8 <GPAB_IRQHandler+0x3c>)
+ 1c0:	683a      	ldr	r2, [r7, #0]
+ 1c2:	621a      	str	r2, [r3, #32]
+ 1c4:	4b09      	ldr	r3, [pc, #36]	; (1ec <GPAB_IRQHandler+0x40>)
+ 1c6:	687a      	ldr	r2, [r7, #4]
+ 1c8:	621a      	str	r2, [r3, #32]
+ 1ca:	4b09      	ldr	r3, [pc, #36]	; (1f0 <GPAB_IRQHandler+0x44>)
+ 1cc:	681b      	ldr	r3, [r3, #0]
+ 1ce:	2b00      	cmp	r3, #0
+ 1d0:	d006      	beq.n	1e0 <GPAB_IRQHandler+0x34>
+ 1d2:	4b07      	ldr	r3, [pc, #28]	; (1f0 <GPAB_IRQHandler+0x44>)
+ 1d4:	681b      	ldr	r3, [r3, #0]
+ 1d6:	6839      	ldr	r1, [r7, #0]
+ 1d8:	687a      	ldr	r2, [r7, #4]
+ 1da:	1c08      	adds	r0, r1, #0
+ 1dc:	1c11      	adds	r1, r2, #0
+ 1de:	4798      	blx	r3
+ 1e0:	46bd      	mov	sp, r7
+ 1e2:	b002      	add	sp, #8
+ 1e4:	bd80      	pop	{r7, pc}
+ 1e6:	46c0      	nop			; (mov r8, r8)
+ 1e8:	50004000 	.word	0x50004000
+ 1ec:	50004040 	.word	0x50004040
+ 1f0:	20000000 	.word	0x20000000
+
+000001f4 <GPCDE_IRQHandler>:
+ 1f4:	b580      	push	{r7, lr}
+ 1f6:	b084      	sub	sp, #16
+ 1f8:	af00      	add	r7, sp, #0
+ 1fa:	4b0f      	ldr	r3, [pc, #60]	; (238 <GPCDE_IRQHandler+0x44>)
+ 1fc:	6a1b      	ldr	r3, [r3, #32]
+ 1fe:	607b      	str	r3, [r7, #4]
+ 200:	4b0e      	ldr	r3, [pc, #56]	; (23c <GPCDE_IRQHandler+0x48>)
+ 202:	6a1b      	ldr	r3, [r3, #32]
+ 204:	60bb      	str	r3, [r7, #8]
+ 206:	4b0e      	ldr	r3, [pc, #56]	; (240 <GPCDE_IRQHandler+0x4c>)
+ 208:	6a1b      	ldr	r3, [r3, #32]
+ 20a:	60fb      	str	r3, [r7, #12]
+ 20c:	4b0a      	ldr	r3, [pc, #40]	; (238 <GPCDE_IRQHandler+0x44>)
+ 20e:	687a      	ldr	r2, [r7, #4]
+ 210:	621a      	str	r2, [r3, #32]
+ 212:	4b0a      	ldr	r3, [pc, #40]	; (23c <GPCDE_IRQHandler+0x48>)
+ 214:	68ba      	ldr	r2, [r7, #8]
+ 216:	621a      	str	r2, [r3, #32]
+ 218:	4b09      	ldr	r3, [pc, #36]	; (240 <GPCDE_IRQHandler+0x4c>)
+ 21a:	68fa      	ldr	r2, [r7, #12]
+ 21c:	621a      	str	r2, [r3, #32]
+ 21e:	4b09      	ldr	r3, [pc, #36]	; (244 <GPCDE_IRQHandler+0x50>)
+ 220:	681b      	ldr	r3, [r3, #0]
+ 222:	2b00      	cmp	r3, #0
+ 224:	d005      	beq.n	232 <GPCDE_IRQHandler+0x3e>
+ 226:	4b07      	ldr	r3, [pc, #28]	; (244 <GPCDE_IRQHandler+0x50>)
+ 228:	681b      	ldr	r3, [r3, #0]
+ 22a:	6878      	ldr	r0, [r7, #4]
+ 22c:	68b9      	ldr	r1, [r7, #8]
+ 22e:	68fa      	ldr	r2, [r7, #12]
+ 230:	4798      	blx	r3
+ 232:	46bd      	mov	sp, r7
+ 234:	b004      	add	sp, #16
+ 236:	bd80      	pop	{r7, pc}
+ 238:	50004080 	.word	0x50004080
+ 23c:	500040c0 	.word	0x500040c0
+ 240:	50004100 	.word	0x50004100
+ 244:	20000004 	.word	0x20000004
+
+00000248 <EINT0_IRQHandler>:
+ 248:	b580      	push	{r7, lr}
+ 24a:	af00      	add	r7, sp, #0
+ 24c:	4a06      	ldr	r2, [pc, #24]	; (268 <EINT0_IRQHandler+0x20>)
+ 24e:	2380      	movs	r3, #128	; 0x80
+ 250:	01db      	lsls	r3, r3, #7
+ 252:	6213      	str	r3, [r2, #32]
+ 254:	4b05      	ldr	r3, [pc, #20]	; (26c <EINT0_IRQHandler+0x24>)
+ 256:	681b      	ldr	r3, [r3, #0]
+ 258:	2b00      	cmp	r3, #0
+ 25a:	d002      	beq.n	262 <EINT0_IRQHandler+0x1a>
+ 25c:	4b03      	ldr	r3, [pc, #12]	; (26c <EINT0_IRQHandler+0x24>)
+ 25e:	681b      	ldr	r3, [r3, #0]
+ 260:	4798      	blx	r3
+ 262:	46bd      	mov	sp, r7
+ 264:	bd80      	pop	{r7, pc}
+ 266:	46c0      	nop			; (mov r8, r8)
+ 268:	50004040 	.word	0x50004040
+ 26c:	20000008 	.word	0x20000008
+
+00000270 <EINT1_IRQHandler>:
+ 270:	b580      	push	{r7, lr}
+ 272:	af00      	add	r7, sp, #0
+ 274:	4a06      	ldr	r2, [pc, #24]	; (290 <EINT1_IRQHandler+0x20>)
+ 276:	2380      	movs	r3, #128	; 0x80
+ 278:	021b      	lsls	r3, r3, #8
+ 27a:	6213      	str	r3, [r2, #32]
+ 27c:	4b05      	ldr	r3, [pc, #20]	; (294 <EINT1_IRQHandler+0x24>)
+ 27e:	681b      	ldr	r3, [r3, #0]
+ 280:	2b00      	cmp	r3, #0
+ 282:	d002      	beq.n	28a <EINT1_IRQHandler+0x1a>
+ 284:	4b03      	ldr	r3, [pc, #12]	; (294 <EINT1_IRQHandler+0x24>)
+ 286:	681b      	ldr	r3, [r3, #0]
+ 288:	4798      	blx	r3
+ 28a:	46bd      	mov	sp, r7
+ 28c:	bd80      	pop	{r7, pc}
+ 28e:	46c0      	nop			; (mov r8, r8)
+ 290:	50004040 	.word	0x50004040
+ 294:	2000000c 	.word	0x2000000c
+
+00000298 <DrvGPIO_Open>:
+ 298:	b590      	push	{r4, r7, lr}
+ 29a:	b085      	sub	sp, #20
+ 29c:	af00      	add	r7, sp, #0
+ 29e:	60b9      	str	r1, [r7, #8]
+ 2a0:	1c3b      	adds	r3, r7, #0
+ 2a2:	330f      	adds	r3, #15
+ 2a4:	1c01      	adds	r1, r0, #0
+ 2a6:	7019      	strb	r1, [r3, #0]
+ 2a8:	1dfb      	adds	r3, r7, #7
+ 2aa:	701a      	strb	r2, [r3, #0]
+ 2ac:	1c3b      	adds	r3, r7, #0
+ 2ae:	330f      	adds	r3, #15
+ 2b0:	781b      	ldrb	r3, [r3, #0]
+ 2b2:	2b04      	cmp	r3, #4
+ 2b4:	d901      	bls.n	2ba <DrvGPIO_Open+0x22>
+ 2b6:	4b5e      	ldr	r3, [pc, #376]	; (430 <DrvGPIO_Open+0x198>)
+ 2b8:	e0b5      	b.n	426 <DrvGPIO_Open+0x18e>
+ 2ba:	68bb      	ldr	r3, [r7, #8]
+ 2bc:	2b00      	cmp	r3, #0
+ 2be:	db02      	blt.n	2c6 <DrvGPIO_Open+0x2e>
+ 2c0:	68bb      	ldr	r3, [r7, #8]
+ 2c2:	2b10      	cmp	r3, #16
+ 2c4:	dd01      	ble.n	2ca <DrvGPIO_Open+0x32>
+ 2c6:	4b5a      	ldr	r3, [pc, #360]	; (430 <DrvGPIO_Open+0x198>)
+ 2c8:	e0ad      	b.n	426 <DrvGPIO_Open+0x18e>
+ 2ca:	1dfb      	adds	r3, r7, #7
+ 2cc:	781b      	ldrb	r3, [r3, #0]
+ 2ce:	2b01      	cmp	r3, #1
+ 2d0:	d116      	bne.n	300 <DrvGPIO_Open+0x68>
+ 2d2:	1c3b      	adds	r3, r7, #0
+ 2d4:	330f      	adds	r3, #15
+ 2d6:	781b      	ldrb	r3, [r3, #0]
+ 2d8:	4956      	ldr	r1, [pc, #344]	; (434 <DrvGPIO_Open+0x19c>)
+ 2da:	185b      	adds	r3, r3, r1
+ 2dc:	019b      	lsls	r3, r3, #6
+ 2de:	1c3a      	adds	r2, r7, #0
+ 2e0:	320f      	adds	r2, #15
+ 2e2:	7812      	ldrb	r2, [r2, #0]
+ 2e4:	4c53      	ldr	r4, [pc, #332]	; (434 <DrvGPIO_Open+0x19c>)
+ 2e6:	1912      	adds	r2, r2, r4
+ 2e8:	0192      	lsls	r2, r2, #6
+ 2ea:	6811      	ldr	r1, [r2, #0]
+ 2ec:	68ba      	ldr	r2, [r7, #8]
+ 2ee:	0052      	lsls	r2, r2, #1
+ 2f0:	2003      	movs	r0, #3
+ 2f2:	1c04      	adds	r4, r0, #0
+ 2f4:	4094      	lsls	r4, r2
+ 2f6:	1c22      	adds	r2, r4, #0
+ 2f8:	43d2      	mvns	r2, r2
+ 2fa:	400a      	ands	r2, r1
+ 2fc:	601a      	str	r2, [r3, #0]
+ 2fe:	e091      	b.n	424 <DrvGPIO_Open+0x18c>
+ 300:	1dfb      	adds	r3, r7, #7
+ 302:	781b      	ldrb	r3, [r3, #0]
+ 304:	2b00      	cmp	r3, #0
+ 306:	d12b      	bne.n	360 <DrvGPIO_Open+0xc8>
+ 308:	1c3b      	adds	r3, r7, #0
+ 30a:	330f      	adds	r3, #15
+ 30c:	781b      	ldrb	r3, [r3, #0]
+ 30e:	4949      	ldr	r1, [pc, #292]	; (434 <DrvGPIO_Open+0x19c>)
+ 310:	185b      	adds	r3, r3, r1
+ 312:	019b      	lsls	r3, r3, #6
+ 314:	1c3a      	adds	r2, r7, #0
+ 316:	320f      	adds	r2, #15
+ 318:	7812      	ldrb	r2, [r2, #0]
+ 31a:	4c46      	ldr	r4, [pc, #280]	; (434 <DrvGPIO_Open+0x19c>)
+ 31c:	1912      	adds	r2, r2, r4
+ 31e:	0192      	lsls	r2, r2, #6
+ 320:	6811      	ldr	r1, [r2, #0]
+ 322:	68ba      	ldr	r2, [r7, #8]
+ 324:	0052      	lsls	r2, r2, #1
+ 326:	2003      	movs	r0, #3
+ 328:	1c04      	adds	r4, r0, #0
+ 32a:	4094      	lsls	r4, r2
+ 32c:	1c22      	adds	r2, r4, #0
+ 32e:	43d2      	mvns	r2, r2
+ 330:	400a      	ands	r2, r1
+ 332:	601a      	str	r2, [r3, #0]
+ 334:	1c3b      	adds	r3, r7, #0
+ 336:	330f      	adds	r3, #15
+ 338:	781b      	ldrb	r3, [r3, #0]
+ 33a:	493e      	ldr	r1, [pc, #248]	; (434 <DrvGPIO_Open+0x19c>)
+ 33c:	185b      	adds	r3, r3, r1
+ 33e:	019b      	lsls	r3, r3, #6
+ 340:	1c3a      	adds	r2, r7, #0
+ 342:	320f      	adds	r2, #15
+ 344:	7812      	ldrb	r2, [r2, #0]
+ 346:	4c3b      	ldr	r4, [pc, #236]	; (434 <DrvGPIO_Open+0x19c>)
+ 348:	1912      	adds	r2, r2, r4
+ 34a:	0192      	lsls	r2, r2, #6
+ 34c:	6811      	ldr	r1, [r2, #0]
+ 34e:	68ba      	ldr	r2, [r7, #8]
+ 350:	0052      	lsls	r2, r2, #1
+ 352:	2001      	movs	r0, #1
+ 354:	1c04      	adds	r4, r0, #0
+ 356:	4094      	lsls	r4, r2
+ 358:	1c22      	adds	r2, r4, #0
+ 35a:	430a      	orrs	r2, r1
+ 35c:	601a      	str	r2, [r3, #0]
+ 35e:	e061      	b.n	424 <DrvGPIO_Open+0x18c>
+ 360:	1dfb      	adds	r3, r7, #7
+ 362:	781b      	ldrb	r3, [r3, #0]
+ 364:	2b02      	cmp	r3, #2
+ 366:	d12b      	bne.n	3c0 <DrvGPIO_Open+0x128>
+ 368:	1c3b      	adds	r3, r7, #0
+ 36a:	330f      	adds	r3, #15
+ 36c:	781b      	ldrb	r3, [r3, #0]
+ 36e:	4931      	ldr	r1, [pc, #196]	; (434 <DrvGPIO_Open+0x19c>)
+ 370:	185b      	adds	r3, r3, r1
+ 372:	019b      	lsls	r3, r3, #6
+ 374:	1c3a      	adds	r2, r7, #0
+ 376:	320f      	adds	r2, #15
+ 378:	7812      	ldrb	r2, [r2, #0]
+ 37a:	4c2e      	ldr	r4, [pc, #184]	; (434 <DrvGPIO_Open+0x19c>)
+ 37c:	1912      	adds	r2, r2, r4
+ 37e:	0192      	lsls	r2, r2, #6
+ 380:	6811      	ldr	r1, [r2, #0]
+ 382:	68ba      	ldr	r2, [r7, #8]
+ 384:	0052      	lsls	r2, r2, #1
+ 386:	2003      	movs	r0, #3
+ 388:	1c04      	adds	r4, r0, #0
+ 38a:	4094      	lsls	r4, r2
+ 38c:	1c22      	adds	r2, r4, #0
+ 38e:	43d2      	mvns	r2, r2
+ 390:	400a      	ands	r2, r1
+ 392:	601a      	str	r2, [r3, #0]
+ 394:	1c3b      	adds	r3, r7, #0
+ 396:	330f      	adds	r3, #15
+ 398:	781b      	ldrb	r3, [r3, #0]
+ 39a:	4926      	ldr	r1, [pc, #152]	; (434 <DrvGPIO_Open+0x19c>)
+ 39c:	185b      	adds	r3, r3, r1
+ 39e:	019b      	lsls	r3, r3, #6
+ 3a0:	1c3a      	adds	r2, r7, #0
+ 3a2:	320f      	adds	r2, #15
+ 3a4:	7812      	ldrb	r2, [r2, #0]
+ 3a6:	4c23      	ldr	r4, [pc, #140]	; (434 <DrvGPIO_Open+0x19c>)
+ 3a8:	1912      	adds	r2, r2, r4
+ 3aa:	0192      	lsls	r2, r2, #6
+ 3ac:	6811      	ldr	r1, [r2, #0]
+ 3ae:	68ba      	ldr	r2, [r7, #8]
+ 3b0:	0052      	lsls	r2, r2, #1
+ 3b2:	2002      	movs	r0, #2
+ 3b4:	1c04      	adds	r4, r0, #0
+ 3b6:	4094      	lsls	r4, r2
+ 3b8:	1c22      	adds	r2, r4, #0
+ 3ba:	430a      	orrs	r2, r1
+ 3bc:	601a      	str	r2, [r3, #0]
+ 3be:	e031      	b.n	424 <DrvGPIO_Open+0x18c>
+ 3c0:	1dfb      	adds	r3, r7, #7
+ 3c2:	781b      	ldrb	r3, [r3, #0]
+ 3c4:	2b03      	cmp	r3, #3
+ 3c6:	d12b      	bne.n	420 <DrvGPIO_Open+0x188>
+ 3c8:	1c3b      	adds	r3, r7, #0
+ 3ca:	330f      	adds	r3, #15
+ 3cc:	781b      	ldrb	r3, [r3, #0]
+ 3ce:	4919      	ldr	r1, [pc, #100]	; (434 <DrvGPIO_Open+0x19c>)
+ 3d0:	185b      	adds	r3, r3, r1
+ 3d2:	019b      	lsls	r3, r3, #6
+ 3d4:	1c3a      	adds	r2, r7, #0
+ 3d6:	320f      	adds	r2, #15
+ 3d8:	7812      	ldrb	r2, [r2, #0]
+ 3da:	4c16      	ldr	r4, [pc, #88]	; (434 <DrvGPIO_Open+0x19c>)
+ 3dc:	1912      	adds	r2, r2, r4
+ 3de:	0192      	lsls	r2, r2, #6
+ 3e0:	6811      	ldr	r1, [r2, #0]
+ 3e2:	68ba      	ldr	r2, [r7, #8]
+ 3e4:	0052      	lsls	r2, r2, #1
+ 3e6:	2003      	movs	r0, #3
+ 3e8:	1c04      	adds	r4, r0, #0
+ 3ea:	4094      	lsls	r4, r2
+ 3ec:	1c22      	adds	r2, r4, #0
+ 3ee:	43d2      	mvns	r2, r2
+ 3f0:	400a      	ands	r2, r1
+ 3f2:	601a      	str	r2, [r3, #0]
+ 3f4:	1c3b      	adds	r3, r7, #0
+ 3f6:	330f      	adds	r3, #15
+ 3f8:	781b      	ldrb	r3, [r3, #0]
+ 3fa:	490e      	ldr	r1, [pc, #56]	; (434 <DrvGPIO_Open+0x19c>)
+ 3fc:	185b      	adds	r3, r3, r1
+ 3fe:	019b      	lsls	r3, r3, #6
+ 400:	1c3a      	adds	r2, r7, #0
+ 402:	320f      	adds	r2, #15
+ 404:	7812      	ldrb	r2, [r2, #0]
+ 406:	4c0b      	ldr	r4, [pc, #44]	; (434 <DrvGPIO_Open+0x19c>)
+ 408:	1912      	adds	r2, r2, r4
+ 40a:	0192      	lsls	r2, r2, #6
+ 40c:	6811      	ldr	r1, [r2, #0]
+ 40e:	68ba      	ldr	r2, [r7, #8]
+ 410:	0052      	lsls	r2, r2, #1
+ 412:	2003      	movs	r0, #3
+ 414:	1c04      	adds	r4, r0, #0
+ 416:	4094      	lsls	r4, r2
+ 418:	1c22      	adds	r2, r4, #0
+ 41a:	430a      	orrs	r2, r1
+ 41c:	601a      	str	r2, [r3, #0]
+ 41e:	e001      	b.n	424 <DrvGPIO_Open+0x18c>
+ 420:	4b03      	ldr	r3, [pc, #12]	; (430 <DrvGPIO_Open+0x198>)
+ 422:	e000      	b.n	426 <DrvGPIO_Open+0x18e>
+ 424:	2300      	movs	r3, #0
+ 426:	1c18      	adds	r0, r3, #0
+ 428:	46bd      	mov	sp, r7
+ 42a:	b005      	add	sp, #20
+ 42c:	bd90      	pop	{r4, r7, pc}
+ 42e:	46c0      	nop			; (mov r8, r8)
+ 430:	ffff8901 	.word	0xffff8901
+ 434:	01400100 	.word	0x01400100
+
+00000438 <DrvGPIO_SetBit>:
+ 438:	b590      	push	{r4, r7, lr}
+ 43a:	b083      	sub	sp, #12
+ 43c:	af00      	add	r7, sp, #0
+ 43e:	1c02      	adds	r2, r0, #0
+ 440:	6039      	str	r1, [r7, #0]
+ 442:	1dfb      	adds	r3, r7, #7
+ 444:	701a      	strb	r2, [r3, #0]
+ 446:	1dfb      	adds	r3, r7, #7
+ 448:	781b      	ldrb	r3, [r3, #0]
+ 44a:	2b04      	cmp	r3, #4
+ 44c:	d901      	bls.n	452 <DrvGPIO_SetBit+0x1a>
+ 44e:	4b2e      	ldr	r3, [pc, #184]	; (508 <DrvGPIO_SetBit+0xd0>)
+ 450:	e055      	b.n	4fe <DrvGPIO_SetBit+0xc6>
+ 452:	683b      	ldr	r3, [r7, #0]
+ 454:	2b00      	cmp	r3, #0
+ 456:	db02      	blt.n	45e <DrvGPIO_SetBit+0x26>
+ 458:	683b      	ldr	r3, [r7, #0]
+ 45a:	2b10      	cmp	r3, #16
+ 45c:	dd01      	ble.n	462 <DrvGPIO_SetBit+0x2a>
+ 45e:	4b2a      	ldr	r3, [pc, #168]	; (508 <DrvGPIO_SetBit+0xd0>)
+ 460:	e04d      	b.n	4fe <DrvGPIO_SetBit+0xc6>
+ 462:	1dfb      	adds	r3, r7, #7
+ 464:	781b      	ldrb	r3, [r3, #0]
+ 466:	2b00      	cmp	r3, #0
+ 468:	d10a      	bne.n	480 <DrvGPIO_SetBit+0x48>
+ 46a:	4b28      	ldr	r3, [pc, #160]	; (50c <DrvGPIO_SetBit+0xd4>)
+ 46c:	4a27      	ldr	r2, [pc, #156]	; (50c <DrvGPIO_SetBit+0xd4>)
+ 46e:	6891      	ldr	r1, [r2, #8]
+ 470:	2001      	movs	r0, #1
+ 472:	683a      	ldr	r2, [r7, #0]
+ 474:	1c04      	adds	r4, r0, #0
+ 476:	4094      	lsls	r4, r2
+ 478:	1c22      	adds	r2, r4, #0
+ 47a:	430a      	orrs	r2, r1
+ 47c:	609a      	str	r2, [r3, #8]
+ 47e:	e03d      	b.n	4fc <DrvGPIO_SetBit+0xc4>
+ 480:	1dfb      	adds	r3, r7, #7
+ 482:	781b      	ldrb	r3, [r3, #0]
+ 484:	2b01      	cmp	r3, #1
+ 486:	d10a      	bne.n	49e <DrvGPIO_SetBit+0x66>
+ 488:	4b21      	ldr	r3, [pc, #132]	; (510 <DrvGPIO_SetBit+0xd8>)
+ 48a:	4a21      	ldr	r2, [pc, #132]	; (510 <DrvGPIO_SetBit+0xd8>)
+ 48c:	6891      	ldr	r1, [r2, #8]
+ 48e:	2001      	movs	r0, #1
+ 490:	683a      	ldr	r2, [r7, #0]
+ 492:	1c04      	adds	r4, r0, #0
+ 494:	4094      	lsls	r4, r2
+ 496:	1c22      	adds	r2, r4, #0
+ 498:	430a      	orrs	r2, r1
+ 49a:	609a      	str	r2, [r3, #8]
+ 49c:	e02e      	b.n	4fc <DrvGPIO_SetBit+0xc4>
+ 49e:	1dfb      	adds	r3, r7, #7
+ 4a0:	781b      	ldrb	r3, [r3, #0]
+ 4a2:	2b02      	cmp	r3, #2
+ 4a4:	d10a      	bne.n	4bc <DrvGPIO_SetBit+0x84>
+ 4a6:	4b1b      	ldr	r3, [pc, #108]	; (514 <DrvGPIO_SetBit+0xdc>)
+ 4a8:	4a1a      	ldr	r2, [pc, #104]	; (514 <DrvGPIO_SetBit+0xdc>)
+ 4aa:	6891      	ldr	r1, [r2, #8]
+ 4ac:	2001      	movs	r0, #1
+ 4ae:	683a      	ldr	r2, [r7, #0]
+ 4b0:	1c04      	adds	r4, r0, #0
+ 4b2:	4094      	lsls	r4, r2
+ 4b4:	1c22      	adds	r2, r4, #0
+ 4b6:	430a      	orrs	r2, r1
+ 4b8:	609a      	str	r2, [r3, #8]
+ 4ba:	e01f      	b.n	4fc <DrvGPIO_SetBit+0xc4>
+ 4bc:	1dfb      	adds	r3, r7, #7
+ 4be:	781b      	ldrb	r3, [r3, #0]
+ 4c0:	2b03      	cmp	r3, #3
+ 4c2:	d10a      	bne.n	4da <DrvGPIO_SetBit+0xa2>
+ 4c4:	4b14      	ldr	r3, [pc, #80]	; (518 <DrvGPIO_SetBit+0xe0>)
+ 4c6:	4a14      	ldr	r2, [pc, #80]	; (518 <DrvGPIO_SetBit+0xe0>)
+ 4c8:	6891      	ldr	r1, [r2, #8]
+ 4ca:	2001      	movs	r0, #1
+ 4cc:	683a      	ldr	r2, [r7, #0]
+ 4ce:	1c04      	adds	r4, r0, #0
+ 4d0:	4094      	lsls	r4, r2
+ 4d2:	1c22      	adds	r2, r4, #0
+ 4d4:	430a      	orrs	r2, r1
+ 4d6:	609a      	str	r2, [r3, #8]
+ 4d8:	e010      	b.n	4fc <DrvGPIO_SetBit+0xc4>
+ 4da:	1dfb      	adds	r3, r7, #7
+ 4dc:	781b      	ldrb	r3, [r3, #0]
+ 4de:	2b04      	cmp	r3, #4
+ 4e0:	d10a      	bne.n	4f8 <DrvGPIO_SetBit+0xc0>
+ 4e2:	4b0e      	ldr	r3, [pc, #56]	; (51c <DrvGPIO_SetBit+0xe4>)
+ 4e4:	4a0d      	ldr	r2, [pc, #52]	; (51c <DrvGPIO_SetBit+0xe4>)
+ 4e6:	6891      	ldr	r1, [r2, #8]
+ 4e8:	2001      	movs	r0, #1
+ 4ea:	683a      	ldr	r2, [r7, #0]
+ 4ec:	1c04      	adds	r4, r0, #0
+ 4ee:	4094      	lsls	r4, r2
+ 4f0:	1c22      	adds	r2, r4, #0
+ 4f2:	430a      	orrs	r2, r1
+ 4f4:	609a      	str	r2, [r3, #8]
+ 4f6:	e001      	b.n	4fc <DrvGPIO_SetBit+0xc4>
+ 4f8:	4b03      	ldr	r3, [pc, #12]	; (508 <DrvGPIO_SetBit+0xd0>)
+ 4fa:	e000      	b.n	4fe <DrvGPIO_SetBit+0xc6>
+ 4fc:	2300      	movs	r3, #0
+ 4fe:	1c18      	adds	r0, r3, #0
+ 500:	46bd      	mov	sp, r7
+ 502:	b003      	add	sp, #12
+ 504:	bd90      	pop	{r4, r7, pc}
+ 506:	46c0      	nop			; (mov r8, r8)
+ 508:	ffff8901 	.word	0xffff8901
+ 50c:	50004000 	.word	0x50004000
+ 510:	50004040 	.word	0x50004040
+ 514:	50004080 	.word	0x50004080
+ 518:	500040c0 	.word	0x500040c0
+ 51c:	50004100 	.word	0x50004100
+
+00000520 <DrvGPIO_ClrBit>:
+ 520:	b590      	push	{r4, r7, lr}
+ 522:	b085      	sub	sp, #20
+ 524:	af00      	add	r7, sp, #0
+ 526:	1c02      	adds	r2, r0, #0
+ 528:	6039      	str	r1, [r7, #0]
+ 52a:	1dfb      	adds	r3, r7, #7
+ 52c:	701a      	strb	r2, [r3, #0]
+ 52e:	1dfb      	adds	r3, r7, #7
+ 530:	781b      	ldrb	r3, [r3, #0]
+ 532:	2b04      	cmp	r3, #4
+ 534:	d901      	bls.n	53a <DrvGPIO_ClrBit+0x1a>
+ 536:	4b10      	ldr	r3, [pc, #64]	; (578 <DrvGPIO_ClrBit+0x58>)
+ 538:	e019      	b.n	56e <DrvGPIO_ClrBit+0x4e>
+ 53a:	683b      	ldr	r3, [r7, #0]
+ 53c:	2b00      	cmp	r3, #0
+ 53e:	db02      	blt.n	546 <DrvGPIO_ClrBit+0x26>
+ 540:	683b      	ldr	r3, [r7, #0]
+ 542:	2b10      	cmp	r3, #16
+ 544:	dd01      	ble.n	54a <DrvGPIO_ClrBit+0x2a>
+ 546:	4b0c      	ldr	r3, [pc, #48]	; (578 <DrvGPIO_ClrBit+0x58>)
+ 548:	e011      	b.n	56e <DrvGPIO_ClrBit+0x4e>
+ 54a:	1dfb      	adds	r3, r7, #7
+ 54c:	781b      	ldrb	r3, [r3, #0]
+ 54e:	019b      	lsls	r3, r3, #6
+ 550:	4a0a      	ldr	r2, [pc, #40]	; (57c <DrvGPIO_ClrBit+0x5c>)
+ 552:	189b      	adds	r3, r3, r2
+ 554:	60fb      	str	r3, [r7, #12]
+ 556:	68fb      	ldr	r3, [r7, #12]
+ 558:	68fa      	ldr	r2, [r7, #12]
+ 55a:	6811      	ldr	r1, [r2, #0]
+ 55c:	2001      	movs	r0, #1
+ 55e:	683a      	ldr	r2, [r7, #0]
+ 560:	1c04      	adds	r4, r0, #0
+ 562:	4094      	lsls	r4, r2
+ 564:	1c22      	adds	r2, r4, #0
+ 566:	43d2      	mvns	r2, r2
+ 568:	400a      	ands	r2, r1
+ 56a:	601a      	str	r2, [r3, #0]
+ 56c:	2300      	movs	r3, #0
+ 56e:	1c18      	adds	r0, r3, #0
+ 570:	46bd      	mov	sp, r7
+ 572:	b005      	add	sp, #20
+ 574:	bd90      	pop	{r4, r7, pc}
+ 576:	46c0      	nop			; (mov r8, r8)
+ 578:	ffff8901 	.word	0xffff8901
+ 57c:	50004008 	.word	0x50004008
+
+00000580 <BOD_IRQHandler>:
+ 580:	b580      	push	{r7, lr}
+ 582:	af00      	add	r7, sp, #0
+ 584:	23a0      	movs	r3, #160	; 0xa0
+ 586:	05db      	lsls	r3, r3, #23
+ 588:	6999      	ldr	r1, [r3, #24]
+ 58a:	2210      	movs	r2, #16
+ 58c:	430a      	orrs	r2, r1
+ 58e:	619a      	str	r2, [r3, #24]
+ 590:	4b04      	ldr	r3, [pc, #16]	; (5a4 <BOD_IRQHandler+0x24>)
+ 592:	681b      	ldr	r3, [r3, #0]
+ 594:	2b00      	cmp	r3, #0
+ 596:	d002      	beq.n	59e <BOD_IRQHandler+0x1e>
+ 598:	4b02      	ldr	r3, [pc, #8]	; (5a4 <BOD_IRQHandler+0x24>)
+ 59a:	681b      	ldr	r3, [r3, #0]
+ 59c:	4798      	blx	r3
+ 59e:	46bd      	mov	sp, r7
+ 5a0:	bd80      	pop	{r7, pc}
+ 5a2:	46c0      	nop			; (mov r8, r8)
+ 5a4:	20000010 	.word	0x20000010
+
+000005a8 <PWRWU_IRQHandler>:
+ 5a8:	b580      	push	{r7, lr}
+ 5aa:	af00      	add	r7, sp, #0
+ 5ac:	4b06      	ldr	r3, [pc, #24]	; (5c8 <PWRWU_IRQHandler+0x20>)
+ 5ae:	6819      	ldr	r1, [r3, #0]
+ 5b0:	2240      	movs	r2, #64	; 0x40
+ 5b2:	430a      	orrs	r2, r1
+ 5b4:	601a      	str	r2, [r3, #0]
+ 5b6:	4b05      	ldr	r3, [pc, #20]	; (5cc <PWRWU_IRQHandler+0x24>)
+ 5b8:	681b      	ldr	r3, [r3, #0]
+ 5ba:	2b00      	cmp	r3, #0
+ 5bc:	d002      	beq.n	5c4 <PWRWU_IRQHandler+0x1c>
+ 5be:	4b03      	ldr	r3, [pc, #12]	; (5cc <PWRWU_IRQHandler+0x24>)
+ 5c0:	681b      	ldr	r3, [r3, #0]
+ 5c2:	4798      	blx	r3
+ 5c4:	46bd      	mov	sp, r7
+ 5c6:	bd80      	pop	{r7, pc}
+ 5c8:	50000200 	.word	0x50000200
+ 5cc:	20000014 	.word	0x20000014

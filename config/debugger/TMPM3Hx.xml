@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<!--
+    Copyright 2010 coocox.org
+
+    This file is part of CooCox Softwares.
+-->
+<Debugger>
+	<Debug>
+		<Arch>Cortex-M3</Arch>
+
+		<SWD support="true">
+			<ExpectedID>0x1BA01477</ExpectedID>
+			<ExpectedID>0x2BA01477</ExpectedID>
+		</SWD>
+
+		<JTAG support="true">
+			<TAP name="ARM CoreSight JTAG-DP"    irLen="4" ircapture="0x1" irmask="0xF" irIDCode="0xE" select="true">
+				<ExpectedID>0x3BA00477</ExpectedID>
+				<ExpectedID>0x4BA00477</ExpectedID>
+			</TAP>
+		</JTAG>
+
+		<Reset>
+			<HwReset       support="true" />
+			<SoftSysReset  support="true" select="true"/>
+			<SoftVectReset support="true" />
+		</Reset>
+
+		<SystemResetClkFreq>40000000</SystemResetClkFreq>
+	</Debug>
+
+	<!--
+		Memory Blocks that can be read/written/executed
+		exclude ram,rom blocks
+		read(true,false)
+		write(true,false)
+		execute(true,false)
+	 -->
+	<MemMap>
+   <!-- <Block addr="XXX"        size="XXX"      read="true"   write="true"   execute="false" name="XXX" /> -->
+   
+		<Block addr="0x5E020000" size="0x20000" read="true" write="true" execute="false" name="Flash for code" />
+		<Block addr="0x5E000000" size="0x20000" read="true" write="true" execute="false" name="Flash (SFR)" />
+		<Block addr="0x42000000" size="0x2000000" read="true" write="true" execute="false" name="Bit Band Aliase (SFR)" />		
+		<Block addr="0x4003E000" size="0xC2000" read="true" write="true" execute="false" name="SFR" />		
+		<Block addr="0x3F7F8000" size="0x1800" read="true" write="true" execute="false" name="Boot ROM" />		
+		<Block addr="0x30000000" size="0x8000" read="true" write="true" execute="false" name="Data Flash" />		
+		<Block addr="0x22000000" size="0x2000000" read="true" write="true" execute="false" name="Bit Band Aliase (RAM/Backup RAM)" />		
+		<Block addr="0x20004000" size="0x800" read="true" write="true" execute="false" name="Backup RAM" />
+
+	</MemMap>
+</Debugger>
