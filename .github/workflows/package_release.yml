@@ -1,0 +1,218 @@
+name: Create Portable Release
+
+on:
+  workflow_dispatch:  # Ручной запуск
+    inputs:
+      version:
+        description: 'Version number (e.g., 1.4.10)'
+        required: false
+        default: '1.4.10'  
+  push:
+    tags:
+      - 'v*'          # Автоматический запуск при тегах v1.0, v2.0 и т.д.
+
+defaults:
+  run:
+    shell: cmd
+
+env:
+  APP_NAME:        "CoFlash"
+  EXE:             "coflash.exe"
+  DEFAULT_VERSION: "1.4.10"
+  YEAR_START:      "2025"
+  YEAR_END:        "2025"
+  VENDOR:          "HamLab"
+  WEBSITE:         "hamlab.net"
+
+jobs:
+  build:
+    runs-on:  windows-2019
+
+    steps:
+      - name: (1) Checkout repo
+        uses: actions/checkout@v4
+
+      - name: (2) Clean unnecessary files
+        shell: cmd
+        run: |
+          @echo Cleaning project directory...
+          
+          rem Remove batch files
+          del /Q /F *.bat 2>nul
+          
+          rem Remove documentation and config files
+          del /Q /F readme.md 2>nul
+          del /Q /F LICENSE 2>nul
+          del /Q /F .gitignore 2>nul
+          
+          rem Remove CI/CD and version control directories
+          if exist .github rmdir /S /Q .github
+          if exist .git rmdir /S /Q .git
+          if exist .vscode rmdir /S /Q .vscode
+          
+          rem Remove temporary files
+          del /Q /F *.tmp 2>nul
+          del /Q /F *.bak 2>nul
+          del /Q /F *.log 2>nul
+          
+          @echo Cleanup completed.
+          
+      - name: (3) Determine version and year
+        id: vars
+        shell: cmd
+        env:
+          # Используем выражение для определения версии
+          FINAL_VERSION: ${{ github.event.inputs.version != '' && github.event.inputs.version || (startsWith(github.ref, 'refs/tags/v') && github.ref_name || env.DEFAULT_VERSION) }}
+        run: |
+            echo Time: %TIME%
+            echo Date: %DATE%
+            
+            :: Разделяем время и дату
+            for /f "tokens=1-3 delims=: " %%a in ("%TIME%") do (
+            set HH=%%a
+            set MM=%%b
+            set SS_AND_REST=%%c
+            )
+            
+            :: Теперь разбираем оставшуюся часть
+            for /f "tokens=1-4 delims=/. " %%a in ("%DATE%") do (
+            set DW=%%a
+            set MN=%%b
+            set DD=%%c
+            set YR=%%d
+            )
+            
+            :: Убираем возможные пробелы сначала
+            set HH=%HH: =%
+            
+            :: Теперь проверяем длину
+            if %HH% LSS 10 set HH=0%HH%
+            
+            :: Убираем 'v' префикс если есть
+            if "%FINAL_VERSION:~0,1%"=="v" set FINAL_VERSION=%FINAL_VERSION:~1%
+            
+            :: Создаем имя файла с timestamp
+            set BUILD_TIMESTAMP=%YR%%MN%%DD%_%HH%%MM%
+            set ARTIFACT_NAME=%APP_NAME%-%BUILD_TIMESTAMP%
+            set VERSION=%FINAL_VERSION%
+            set YEAR_END=%YR%
+            set RELEASE_NAME=%APP_NAME%-%VERSION%
+            
+            echo BUILD_TIMESTAMP=%BUILD_TIMESTAMP%>> %GITHUB_ENV%
+            echo ARTIFACT_NAME=%ARTIFACT_NAME%>> %GITHUB_ENV%
+            echo RELEASE_NAME=%RELEASE_NAME%>> %GITHUB_ENV%
+            echo YEAR_END=%YEAR_END%>> %GITHUB_ENV%
+            echo VERSION=%FINAL_VERSION%>> %GITHUB_ENV%
+            
+            echo Application name: %APP_NAME%
+            echo Year start: %YEAR_START%
+            echo Year end: %YEAR_END%
+            echo Vendor: %VENDOR%
+            echo Website: %WEBSITE%            
+            echo Version: "%VERSION%"
+            echo Artifact name: %ARTIFACT_NAME%
+            echo Release name: %RELEASE_NAME%
+            
+      - name: (4) Patch EXE file with version and metadata
+        shell: cmd
+        run: |
+          @echo Updating EXE file metadata...
+          
+          rem Verify variables are set
+          echo Updating EXE: %EXE%
+          echo Version: %VERSION%
+          echo Years: %YEAR_START%-%YEAR_END%
+          echo Vendor: %VENDOR%
+          echo Website: %WEBSITE%
+          
+          rem Check if EXE file exists
+          if not exist "%EXE%" (
+            echo ERROR: EXE file not found: %EXE%
+            echo Available files:
+            dir *.exe
+            exit /b 1
+          )
+          
+          echo Patching EXE file...
+          echo ========================================
+          
+          rem 1. Версия по адресу 0x688C4 (16 байт)
+          echo 1. Writing version at 0x688C4...
+          powershell "$v='%VERSION%'; $b=[System.IO.File]::ReadAllBytes('%EXE%'); $o=0x688C4; 0..15 | %% { $b[$o+$_]=0 }; [byte[]]$vb=[System.Text.Encoding]::ASCII.GetBytes($v); 0..14 | %% { if($_ -lt $vb.Length) { $b[$o+$_]=$vb[$_] } }; $b[$o+15]=0; [System.IO.File]::WriteAllBytes('%EXE%',$b); Write-Host '  ✓ Version at 0x688C4: Done' -ForegroundColor Green"
+          
+          rem 2. Версия по адресу 0x6750C (12 байт)
+          echo 2. Writing version at 0x6750C...
+          powershell "$v='%VERSION%'; $b=[System.IO.File]::ReadAllBytes('%EXE%'); $o=0x6750C; 0..11 | %% { $b[$o+$_]=0 }; [byte[]]$vb=[System.Text.Encoding]::ASCII.GetBytes($v); 0..10 | %% { if($_ -lt $vb.Length) { $b[$o+$_]=$vb[$_] } }; $b[$o+11]=0; [System.IO.File]::WriteAllBytes('%EXE%',$b); Write-Host '  ✓ Version at 0x6750C: Done' -ForegroundColor Green"
+          
+          rem 3. Год начала разработки: динамический по адресу 0x68481
+          echo 3. Writing start year at 0x68481...
+          powershell "$y='%YEAR_START%'; $b=[System.IO.File]::ReadAllBytes('%EXE%'); $o=0x68481; [byte[]]$yb=[System.Text.Encoding]::ASCII.GetBytes($y); 0..3 | %% { $b[$o+$_]=$yb[$_] }; [System.IO.File]::WriteAllBytes('%EXE%',$b); Write-Host ('  ✓ Start year ' + $y + ' at 0x68481: Done') -ForegroundColor Green"
+          
+          rem 4. Год окончания разработки: динамический по адресу 0x68486
+          echo 4. Writing end year at 0x68486...
+          powershell "$y='%YEAR_END%'; $b=[System.IO.File]::ReadAllBytes('%EXE%'); $o=0x68486; [byte[]]$yb=[System.Text.Encoding]::ASCII.GetBytes($y); 0..3 | %% { $b[$o+$_]=$yb[$_] }; [System.IO.File]::WriteAllBytes('%EXE%',$b); Write-Host ('  ✓ End year ' + $y + ' at 0x68486: Done') -ForegroundColor Green"
+          
+          rem 5. Вендор HamLab по адресу 0x6848B
+          echo 5. Writing vendor at 0x6848B...
+          powershell "$v='%VENDOR%'; $b=[System.IO.File]::ReadAllBytes('%EXE%'); $o=0x6848B; [byte[]]$vb=[System.Text.Encoding]::ASCII.GetBytes($v); 0..5 | %% { $b[$o+$_]=$vb[$_] }; [System.IO.File]::WriteAllBytes('%EXE%',$b); Write-Host ('  ✓ Vendor ' + $v + ' at 0x6848B: Done') -ForegroundColor Green"
+          
+          rem 6. Unicode год начала (UTF-16LE): динамический по адресу 0xC26A0
+          echo 6. Writing Unicode start year at 0xC26A0...
+          powershell "$y='%YEAR_START%'; $b=[System.IO.File]::ReadAllBytes('%EXE%'); $o=0xC26A0; $unicodeBytes=@(); for($i=0; $i -lt $y.Length; $i++) { $unicodeBytes += [byte][int]$y[$i]; $unicodeBytes += 0 }; for($i=0; $i -lt $unicodeBytes.Length; $i++) { if($i -lt $unicodeBytes.Length) { $b[$o+$i] = $unicodeBytes[$i] } }; [System.IO.File]::WriteAllBytes('%EXE%',$b); Write-Host ('  ✓ Unicode start year ' + $y + ' at 0xC26A0: Done') -ForegroundColor Green"
+          
+          rem 7. Unicode год окончания (UTF-16LE): динамический по адресу 0xC26AE
+          echo 7. Writing Unicode end year at 0xC26AE...
+          powershell "$y='%YEAR_END%'; $b=[System.IO.File]::ReadAllBytes('%EXE%'); $o=0xC26AE; $unicodeBytes=@(); for($i=0; $i -lt $y.Length; $i++) { $unicodeBytes += [byte][int]$y[$i]; $unicodeBytes += 0 }; for($i=0; $i -lt $unicodeBytes.Length; $i++) { if($i -lt $unicodeBytes.Length) { $b[$o+$i] = $unicodeBytes[$i] } }; [System.IO.File]::WriteAllBytes('%EXE%',$b); Write-Host ('  ✓ Unicode end year ' + $y + ' at 0xC26AE: Done') -ForegroundColor Green"
+          
+          rem 8. Unicode сайт: динамический по адресу 0xC26B8
+          echo 8. Writing Unicode website at 0xC26B8...
+          powershell "$w='%WEBSITE%'; $b=[System.IO.File]::ReadAllBytes('%EXE%'); $o=0xC26B8; $unicodeBytes=@(); for($i=0; $i -lt $w.Length; $i++) { $unicodeBytes += [byte][int]$w[$i]; $unicodeBytes += 0 }; for($i=0; $i -lt $unicodeBytes.Length; $i++) { if($i -lt $unicodeBytes.Length) { $b[$o+$i] = $unicodeBytes[$i] } }; [System.IO.File]::WriteAllBytes('%EXE%',$b); Write-Host ('  ✓ Unicode website ' + $w + ' at 0xC26B8: Done') -ForegroundColor Green"
+          
+          echo ========================================
+          echo All patches applied successfully!
+          
+          rem Verify file still exists and has size
+          echo Final EXE file size:
+          for %%F in ("%EXE%") do echo   %%~nxF: %%~zF bytes
+
+      - name: (5) Create portable ZIP archive
+        if: startsWith(github.ref, 'refs/tags/')
+        run:  |
+            set ZIP_FILE=%RELEASE_NAME%.zip
+            echo ZIP filename: %ZIP_FILE%
+            echo ZIP_FILE=%ZIP_FILE%>> %GITHUB_ENV%
+            
+            7z a %ZIP_FILE% * -r 
+            
+            echo "Путь к архиву сборки:"
+            echo "%cd%\%ZIP_FILE%"  
+
+      - name: (6) Upload portable build as artifact
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ARTIFACT_NAME }}.zip
+          path: '*'
+          retention-days: 1     
+
+      - name: (7) Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v1
+        with:
+            files: ${{ env.ZIP_FILE }}
+            name: ${{ env.RELEASE_NAME }}
+            tag_name: ${{ github.ref_name }}
+            body: |
+              **Based on:** CoFlash-1.4.9
+              **Build:** ${{ env.BUILD_TIMESTAMP }}
+              
+              ### How to Use
+              1. Download `${{ env.ZIP_FILE }}`
+              2. Extract to any folder
+              3. Run `${{ env.EXE }}`
+              
+              ### Build Information
+              - Source repository: https://github.com/${{ github.repository }}
+              - Commit: ${{ github.sha }}          
+            
+            
